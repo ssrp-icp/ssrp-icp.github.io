@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>內部碳定價永續計畫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a research programme's public record, quiet and exact
+   IDEA   a research institute's annual report, one chapter per page, findings read against the talk slides
+   PICTURE the research path on the cover; on the results page each finding opens the slide that supports it
+   COLOUR navy menu, soft blue-grey cover and model chapter, white reading pages, deep red for the firm level
+   TYPE   Noto Serif TC / Source Serif 4 for heads, Noto Sans TC for text
+   LAYOUT label column on the left of each chapter; lines break at sentence or phrase ends on wide screens */
+:root{color-scheme:light;--ink:#111317;--mute:#5a616c;--rule:#d5dae1;--hair:#e7eaee;--red:#a3171f;--blue:#0f4c81;--navy:#0c2440;--cover:#e6edf5;--cover2:#f2f5f9;--tint:#edf2f8;--grey:#f4f5f7}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.75 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+h1,h2,h3{font-family:"Noto Serif TC","Source Serif 4",serif;font-weight:700;line-height:1.35;margin:0}
+h2{font-size:clamp(24px,2.6vw,30px)}
+h3{font-size:18px}
+p{margin:0;text-wrap:pretty}
+a{color:var(--blue);text-underline-offset:3px}
+.s{display:block}
+@media(max-width:760px){.s{display:inline}br.w{display:none}}
+.view{display:none}.view.on{display:block}
+.sec{padding:clamp(44px,5.5vw,80px) max(5vw,16px) clamp(56px,7vw,96px)}
+.wrap{max-width:1160px;margin:0 auto}
+.head{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.head .lab{font-size:14px;color:var(--mute);padding-top:10px;border-top:2px solid var(--red);align-self:start;line-height:1.6}
+.lead{font-size:17px;margin-top:12px}
+.mute{color:var(--mute)}
+.src{font-size:13px;color:var(--mute);margin-top:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--navy);background:#fff;color:var(--navy);font:500 15px "Noto Sans TC",sans-serif;text-decoration:none;cursor:pointer;border-radius:4px;white-space:nowrap}
+.btn:hover,.btn:focus-visible{background:var(--navy);color:#fff;outline:none}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr);gap:6px}.head .lab{padding-top:8px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+nav.top .in{display:flex;align-items:center;gap:24px;padding:0 max(5vw,16px);height:64px}
+nav.top b{font:700 16px "Noto Serif TC",serif;white-space:nowrap;color:#fff;text-decoration:none}
+nav.top .links{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:auto;align-items:center}
+nav.top .links a{flex:none;display:flex;align-items:center;min-height:40px;padding:0 14px;color:#fff;text-decoration:none;font-size:15px;font-weight:500;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:4px;transition:background .15s,color .15s}
+nav.top .links a:hover,nav.top .links a:focus-visible{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.5);outline:none}
+nav.top .links a[aria-current=page]{background:#fff;color:var(--navy);border-color:#fff}
+@media(max-width:760px){nav.top b{display:none}nav.top .links{margin-left:0}}
+</style>
+<nav class="top"><div class="in"><b>內部碳定價永續計畫</b><div class="links" id="links">
+<a href="#about">計畫簡介</a><a href="#team">研究團隊</a><a href="#design">研究架構</a><a href="#stats">互動統計</a><a href="#findings">初步成果</a><a href="#gcubed">G-Cubed 臺灣版</a><a href="#events">活動紀錄</a></div></div></nav>
+
+<main>
+<style>
+.hero{padding:clamp(56px,7vw,100px) max(5vw,16px) clamp(48px,6vw,80px);background:linear-gradient(180deg,var(--cover) 0%,var(--cover2) 100%)}
+.hero .meta{font-size:15px;color:var(--mute);margin-bottom:18px;padding-left:12px;border-left:3px solid var(--red)}
+.hero h1{font-size:clamp(28px,3.6vw,44px);color:var(--navy);letter-spacing:.01em}
+.hero .en{font:400 18px/1.55 "Source Serif 4",serif;color:var(--mute);margin-top:14px}
+.hero .lead{margin-top:26px}
+.path{margin-top:clamp(34px,5vw,52px);background:#fff;border-top:3px solid var(--navy);box-shadow:0 1px 0 var(--rule)}
+.path ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.path li{padding:18px 20px 22px;position:relative}
+.path li+li{border-left:1px solid var(--hair)}
+.path li+li::before{content:"";position:absolute;left:-5px;top:26px;width:9px;height:9px;border-top:1px solid var(--mute);border-right:1px solid var(--mute);transform:rotate(45deg);background:#fff}
+.path .k{font-size:14px;font-weight:700;color:var(--ink)}
+.path .r{color:var(--red)}.path .b{color:var(--blue)}
+.path h3{font-size:17px;margin:4px 0 6px}
+.path p{font-size:14.5px;color:var(--mute);line-height:1.65}
+.path .cap{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding:10px 20px;border-top:1px solid var(--hair)}
+.news{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;margin-top:28px;padding:16px 20px;background:#fff;border-left:3px solid var(--red)}
+.news time{font:600 16px "Source Serif 4",serif;white-space:nowrap}
+@media(max-width:900px){.path ol{grid-template-columns:minmax(0,1fr)}.path li,.path li+li{border-left:0;border-top:1px solid var(--hair);padding:14px 16px}.path li+li::before{display:none}.path .cap{display:none}.news{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+<header class="view hero" id="about"><div class="wrap">
+<p class="meta">中央研究院永續科學研究計畫　整合型計畫　2026–2028</p>
+<h1>淨零排放脈絡下產業因應轉型風險之<br class="w">碳定價策略與管理應用研究</h1>
+<p class="en">Research on Carbon Pricing Strategies and Management Applications<br class="w"> for Addressing Industrial Transition Risks in the Context of Net-Zero Emissions</p>
+<p class="lead"><span class="s">碳價格同時存在兩個層次：政府訂定碳費、排放交易與邊境調整，企業則自行訂定內部碳價（internal carbon price, ICP）。</span><span class="s">本計畫以全球企業揭露資料，分析企業內部碳價的決定因素與效果，</span><span class="s">再將估計結果納入涵蓋臺灣的多國動態總體模型，評估碳定價對投資、貿易與跨國資金流動的影響。</span></p>
+<div class="path" aria-label="研究路徑">
+ <ol>
+  <li><div class="k r">資料</div><h3>企業揭露</h3><p>CDP 氣候變遷問卷 2018–2023 年，15,815 家企業</p></li>
+  <li><div class="k r">分支 1</div><h3>企業層級實證</h3><p>內部碳價的採用、價格水準與使用方式</p></li>
+  <li><div class="k">銜接</div><h3>估計參數</h3><p>企業投資對碳價的反應，作為模型參數與情境設定</p></li>
+  <li><div class="k b">分支 2</div><h3>G-Cubed 臺灣版</h3><p>多國多部門動態一般均衡模型，臺灣 15 個部門</p></li>
+  <li><div class="k b">政策</div><h3>情境分析</h3><p>碳費路徑與企業採用 ICP 對投資、排放與資金流的影響</p></li>
+ </ol>
+ <div class="cap"><span>企業層級</span><span>國家與產業層級</span></div>
+</div>
+<div class="news"><time>2026-12-05</time><p>初步成果於台灣環境與資源經濟學會 2026 年會發表</p><a class="btn" href="#findings">閱讀初步成果</a></div>
+</div></header>
+
+<style>
+.ppl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border-top:1px solid var(--ink)}
+.ppl>div{padding:18px 24px 6px 0}
+.ppl>div+div{padding-left:24px;border-left:1px solid var(--rule)}
+.ppl .who{font-size:14px;font-weight:700;margin-bottom:8px}
+.ppl ul{list-style:none;padding:0;margin:0}
+.ppl li{padding:14px 0;border-top:1px solid var(--rule);font-size:16px}
+.ppl li a{font:700 20px/1.4 "Noto Serif TC",serif;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;gap:8px;border-bottom:2px solid transparent;padding-bottom:1px}
+.ppl li a::after{content:"個人網頁 ↗";font:500 12px "Noto Sans TC",sans-serif;color:var(--blue);border:1px solid #b9cbe0;border-radius:3px;padding:1px 6px;background:var(--tint)}
+.ppl li a:hover,.ppl li a:focus-visible{color:var(--blue);border-bottom-color:var(--blue);outline:none}
+.ppl li a:hover::after,.ppl li a:focus-visible::after{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ppl li span{display:block;font-size:14px;margin-top:2px;color:var(--mute)}
+@media(max-width:900px){.ppl{grid-template-columns:minmax(0,1fr)}.ppl>div,.ppl>div+div{padding:16px 0;border-left:0}}
+</style>
+<section class="view sec" id="team"><div class="wrap">
+<div class="head"><div class="lab">研究團隊</div><div><h2>中央研究院經濟研究所與中華經濟研究院合作</h2></div></div>
+<div class="ppl">
+ <div><div class="who mute">總計畫</div><ul><li><a href="https://sites.google.com/view/leyuchen/home" target="_blank" rel="noopener">陳樂昱</a><span>主持人　中央研究院經濟研究所</span></li></ul></div>
+ <div><div class="who" style="color:var(--red)">分支 1</div><ul><li><a href="https://sites.google.com/view/leyuchen/home" target="_blank" rel="noopener">陳樂昱</a><span>主持人　中央研究院經濟研究所</span></li><li><a href="https://chunyen-wu.github.io/" target="_blank" rel="noopener">吳俊彥</a><span>共同主持人　中華經濟研究院</span></li><li><a href="https://www.cier.edu.tw/member/%E5%BC%B5%E8%BB%92%E7%91%9C/" target="_blank" rel="noopener">張軒瑜</a><span>共同主持人　中華經濟研究院</span></li></ul></div>
+ <div><div class="who" style="color:var(--blue)">分支 2</div><ul><li><a href="https://www.cier.edu.tw/member/%E5%8A%89%E5%93%B2%E8%89%AF/" target="_blank" rel="noopener">劉哲良</a><span>主持人　中華經濟研究院</span></li><li><a href="https://www.econ.sinica.edu.tw/members/chyeh?page_id=45" target="_blank" rel="noopener">葉俊顯</a><span>共同主持人　中央研究院經濟研究所</span></li><li><a href="https://www.cier.edu.tw/member/%E6%A5%8A%E6%99%B4%E9%9B%AF/" target="_blank" rel="noopener">楊晴雯</a><span>共同主持人　中華經濟研究院</span></li></ul></div>
+</div>
+</div></section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border-top:1px solid var(--ink)}
+.three>div{padding:20px 24px 4px 0}
+.three>div+div{padding-left:24px;border-left:1px solid var(--hair)}
+.three .who{font-size:14px;font-weight:700;margin-bottom:6px}
+.three h3{margin-bottom:12px}
+.three p{font-size:15px;margin-bottom:12px}
+.items{list-style:none;padding:0;margin:0}
+.items li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--hair);font-size:15px}
+.items b{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}.three>div,.three>div+div{padding:18px 0;border-left:0;border-top:1px solid var(--hair)}}
+</style>
+<section class="view sec" id="design"><div class="wrap">
+<div class="head"><div class="lab">研究架構</div><div><h2>一個總計畫、兩個分支，由企業行為延伸到總體影響</h2><p class="lead"><span class="s">總計畫統籌兩分支的銜接與產業對話。</span><span class="s">分支 1 處理企業層級證據，分支 2 建置總體模型，兩者以估計參數相連。</span></p></div></div>
+<div class="three">
+ <div><div class="who mute">總計畫</div><h3>碳定價策略與管理應用</h3><p>從系統觀點連結政府碳定價、企業內部碳價與全球貿易結構，並以企業訪談、問卷與專家座談，檢視內部碳價在企業低碳轉型中的實際運作。</p><p class="mute">主持人：陳樂昱</p></div>
+ <div><div class="who" style="color:var(--red)">分支 1</div><h3>內部碳定價的策略落實：<br class="w">從企業有效性評估到國家政策協同</h3>
+  <ul class="items"><li><b>2026</b><span>內部碳價的決定因素</span></li><li><b>2027</b><span>內部碳價對排放與資本配置的影響</span></li><li><b>2028</b><span>碳定價工具整合的政策模擬</span></li></ul></div>
+ <div><div class="who" style="color:var(--blue)">分支 2</div><h3>內部碳定價對跨國經濟金融活動<br class="w">與全球碳排的影響</h3>
+  <ul class="items"><li><b>模型</b><span>建立臺灣版 G-Cubed 模型</span></li><li><b>連結</b><span>整合企業與全球層級的內部碳價資訊</span></li><li><b>政策</b><span>評估國家碳定價政策與政策風險</span></li><li><b>策略</b><span>提出臺灣因應策略</span></li></ul></div>
+</div>
+</div></section>
+
+<style>
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.frame{border:1px solid var(--rule);margin-top:24px;background:#fff}
+.frame iframe{display:block;width:100%;height:min(82vh,920px);border:0}
+@media(max-width:700px){.bar{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view sec" id="stats" style="background:var(--grey)"><div class="wrap">
+<div class="head"><div class="lab">互動統計</div><div class="bar"><div><h2>企業內部碳價的採用與價格分布</h2><p class="lead"><span class="s">以圖表呈現各國與各產業內部碳價的採用情形、機制類型與價格分布，可切換年度與地區。</span><span class="s">僅呈現彙總結果，不揭露個別企業資訊。</span></p></div><a class="btn" href="stats.html" target="_blank" rel="noopener">在新視窗開啟</a></div></div>
+<div class="frame"><iframe id="statsFrame" title="CDP 企業內部碳定價敘述統計"></iframe></div>
+</div></section>
+
+<style>
+.rf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3.5vw,48px);margin-top:28px;align-items:start}
+.fl{list-style:none;padding:0;margin:0;border-top:1px solid var(--ink)}
+.fl li{border-bottom:1px solid var(--rule)}
+.fl button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:14px 14px 14px 16px;font:inherit;color:inherit;cursor:pointer}
+.fl button:hover,.fl button:focus-visible{background:#fff;outline:none}
+.fl button[aria-pressed=true]{background:#fff;border-left-color:var(--red)}
+.fl h3{font-size:17px;margin-bottom:4px}
+.fl p{font-size:15px}
+.fl .pg{display:block;font-size:13px;color:var(--blue);margin-top:6px}
+.viewer{position:sticky;top:84px}
+.viewer .sl{background:#dfe4ea;padding:clamp(10px,1.6vw,18px)}
+.viewer img{display:block;width:100%;height:auto;aspect-ratio:1311/983;background:#fff;box-shadow:0 6px 20px rgba(12,36,64,.16)}
+.vc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.vc output{font-variant-numeric:tabular-nums;color:var(--mute);font-size:15px;margin-left:4px;white-space:nowrap}
+.talk{margin-top:clamp(36px,4vw,52px);padding-top:24px;border-top:1px solid var(--rule)}
+.paper{margin-top:28px;background:#fff;border-top:3px solid var(--navy);padding:clamp(20px,2.6vw,32px) clamp(20px,3vw,40px);display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.paper .tag{font-size:14px;font-weight:700;color:var(--navy)}
+.paper .tag span{display:block;font-weight:400;color:var(--mute);margin-top:4px;line-height:1.6}
+.paper h3{font-size:clamp(19px,1.8vw,22px);color:var(--navy)}
+.paper .en{font:400 16px/1.5 "Source Serif 4",serif;color:var(--mute);margin-top:6px}
+.paper .au{font-size:14px;color:var(--mute);margin-top:10px}
+.paper .ab{margin-top:16px;padding-top:16px;border-top:1px solid var(--hair)}
+.paper .ab p{font-size:15.5px;line-height:1.85;text-align:justify;text-wrap:wrap}
+.paper .ab p+p{margin-top:10px}
+.paper .ab .s{display:inline}
+@media(max-width:820px){.paper{grid-template-columns:minmax(0,1fr);gap:8px}}
+.talk h3{font:600 20px/1.4 "Source Serif 4",serif;color:var(--navy)}
+.talk p{font-size:15px;color:var(--mute);margin-top:6px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:16px;padding-bottom:6px;scrollbar-width:thin}
+.thumbs button{flex:none;width:92px;padding:0;border:2px solid transparent;background:#fff;cursor:pointer;opacity:.55;position:relative}
+.thumbs button span{position:absolute;right:3px;bottom:2px;font-size:11px;background:rgba(255,255,255,.9);padding:0 3px;color:var(--ink)}
+.thumbs button[aria-current=true]{border-color:var(--red);opacity:1}
+.thumbs img{display:block;width:100%;height:auto}
+@media(max-width:900px){.rf{grid-template-columns:minmax(0,1fr)}.viewer{position:static;order:-1}}
+</style>
+<section class="view sec" id="findings" style="background:var(--grey)"><div class="wrap">
+<div class="head"><div class="lab">初步成果<br>2026 年 12 月 5 日<br>台灣環境與資源經濟學會年會</div><div><h2>內部碳價水準與可查證的實際作為相關，<br class="w">與宣示性承諾無關</h2><p class="lead">以下為論文摘要與主要發現。點選發現，右側會顯示支持該發現的簡報頁。</p></div></div>
+<article class="paper" aria-label="論文摘要">
+ <div class="tag">論文摘要<span>研究進行中，<br class="w">內容為初步結果，<br class="w">請勿引用</span></div>
+ <div>
+  <h3>可驗證行動與宣示性承諾：<br class="w">企業內部碳定價水準之實證分析</h3>
+  <p class="en">Costly Signals or Cheap Talk? Signaling Theory and the Level of Corporate Internal Carbon Prices</p>
+  <p class="au">吳俊彥、劉哲良、陳樂昱、張軒瑜</p>
+  <div class="ab">
+   <p><span class="s">企業自願揭露的內部碳價，跨企業差距可達百倍，但既有文獻對價格高低的決定因素著墨有限。</span><span class="s">本文依據訊號理論，將企業作為區分為需付出成本且可供查證的行動，以及幾無成本的宣示性承諾，檢驗兩者與內部碳價水準的關聯。</span><span class="s">資料為 2018 至 2023 年 CDP 氣候變遷問卷，涵蓋 15,815 家企業，其中 1,644 家曾揭露內部碳價。</span><span class="s">以揭露價格的平均值為被解釋變數，控制年、國家與產業固定效果，並以 Heckman 模型校正揭露選擇。</span></p>
+   <p><span class="s">初步結果顯示，將內部碳價納入資本支出評估，或以排放交易價格、達成減碳目標所需成本作為訂價依據的企業，內部碳價較高；以碳抵換價格訂價者則較低。</span><span class="s">減碳目標與轉型計畫等宣示，以及自稱強制適用的規定，均與價格水準無顯著關聯。</span><span class="s">受排放交易制度或碳稅規範的企業價格較高，但此關聯有相當部分反映國家間的差異。</span><span class="s">上述估計主要反映企業間差異，尚不宜作因果解讀。</span></p>
+  </div>
+ </div>
+</article>
+<div class="rf">
+ <ol class="fl" id="fl">
+  <li><button type="button" data-p="18"><h3>可查證的作為對應較高碳價</h3><p>將內部碳價用於資本支出評估，或以排放交易價格、減碳目標成本訂價的企業，價格較高；以抵換價格訂價者較低。</p><span class="pg">簡報第 18 頁</span></button></li>
+  <li><button type="button" data-p="16"><h3>宣示性承諾與價格無關</h3><p>減碳目標、轉型計畫與自稱強制適用，在控制企業特徵與樣本選擇後，均與價格水準無關。</p><span class="pg">簡報第 16、17 頁</span></button></li>
+  <li><button type="button" data-p="15"><h3>揭露幾個價格不代表承諾較強</h3><p>以最高價衡量時，揭露多個價格的企業機械性偏高；改用平均價後，此關係即不顯著。</p><span class="pg">簡報第 15 頁</span></button></li>
+  <li><button type="button" data-p="8"><h3>臺灣價格與日本、歐洲相當，但揭露率較低</h3><p>臺灣揭露企業的中位數約每噸 50 美元，約三成價格集中於新臺幣 1,500 元。</p><span class="pg">簡報第 8、9 頁</span></button></li>
+  <li><button type="button" data-p="19"><h3>歐洲排放交易制度涵蓋企業的內部碳價上升</h3><p>受涵蓋企業的內部碳價在 2021 年後上升，但與同一國家內的企業相比並不顯著，仍需進一步檢驗。</p><span class="pg">簡報第 19、20 頁</span></button></li>
+ </ol>
+ <div class="viewer">
+  <div class="sl"><img id="slide" src="slides/s18.jpg" alt="簡報頁" width="1311" height="983"></div>
+  <div class="vc"><button class="btn" id="prev" type="button">上一頁</button><button class="btn" id="next" type="button">下一頁</button><output id="cnt"></output></div>
+ </div>
+</div>
+<div class="talk">
+ <h3>研討會簡報</h3>
+ <p>台灣環境與資源經濟學會 2026 年會發表簡報，含附錄共 30 頁，可由下方縮圖瀏覽全部頁面。</p>
+ <div class="thumbs" id="thumbs" aria-label="簡報縮圖"></div>
+</div>
+</div></section>
+
+<style>
+.gc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:28px;align-items:start}
+.stat{list-style:none;padding:0;margin:0;border-top:1px solid var(--navy)}
+.stat li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid #d3dce8;font-size:15px}
+.stat b{color:var(--blue);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.soon{background:#fff;border-top:3px solid var(--blue);padding:20px 22px}
+.soon p{margin-top:10px}
+#gcubed .head .lab{border-top-color:var(--blue)}
+@media(max-width:820px){.gc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view sec" id="gcubed" style="background:var(--tint)"><div class="wrap">
+<div class="head"><div class="lab">G-Cubed 臺灣版</div><div><h2>由企業證據到跨國總體影響</h2><p class="lead"><span class="s">G-Cubed 是多國、多部門的動態一般均衡模型，納入國際資本與匯率市場，</span><span class="s">適合評估碳政策對投資、貿易與跨國資金流動的短中長期影響。</span><span class="s">本計畫分支 2 以此模型評估臺灣的碳定價策略。</span></p></div></div>
+<div class="gc">
+ <ul class="stat">
+  <li><b>2026 年</b><span>取得納入臺灣、擴充至 15 個部門的新版模型，並進行初步模擬</span></li>
+  <li><b>2026 年 11 月</b><span>兩分支成員赴澳洲國立大學，與模型開發者 McKibbin 教授確認以企業估計作為模型參數與情境設定</span></li>
+  <li><b>2027 年</b><span>以官方投入產出表與排放資料校準臺灣模型，執行碳費路徑與企業採用內部碳價的情境</span></li>
+  <li><b>2027–2028</b><span>規劃隨機模擬與韌性分析</span></li>
+ </ul>
+ <div class="soon"><h3 style="color:var(--blue)">模型介紹與模擬結果建置中</h3><p>臺灣模型的部門設定、校準方式與情境分析結果，將於完成後在此發布。</p></div>
+</div>
+</div></section>
+
+<style>
+.tl{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:18px 0;border-bottom:1px solid var(--hair)}
+.tl time{font:600 17px "Source Serif 4",serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl p{margin-top:4px;font-size:15px;color:var(--mute)}
+@media(max-width:820px){.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="view sec" id="events"><div class="wrap">
+<div class="head"><div class="lab">活動紀錄</div><div><h2>發表與交流</h2></div></div>
+<ol class="tl">
+ <li><time>2026-12-05</time><div><b>台灣環境與資源經濟學會 2026 年會</b><p>發表〈Costly Signals or Cheap Talk? Signaling Theory and the Level of Corporate Internal Carbon Prices〉。</p></div></li>
+ <li><time>2026-11-19</time><div><b>澳洲國立大學：與 G-Cubed 開發團隊會談</b><p><span class="s">討論企業內部碳價實證與 G-Cubed 模型的銜接，以及臺灣模型的資料校準與部門設定。</span><span class="s">並出席 China Update 2026 及 Andy Stoeckel 紀念研討會。</span></p></div></li>
+</ol>
+</div></section>
+</main>
+
+<style>
+footer{padding:28px max(5vw,16px) 36px;background:var(--navy);font-size:14px;color:#c9d5e3}
+footer p+p{margin-top:6px}
+</style>
+<footer><div class="wrap">
+<p><span class="s">本網站統計結果使用 CDP 氣候變遷問卷資料，依學術授權呈現彙總結果。</span><span class="s">研究結果為初步估計，請勿引用。</span></p>
+<p>中央研究院永續科學研究計畫「淨零排放脈絡下產業因應轉型風險之碳定價策略與管理應用研究」　最後更新：2026 年 12 月 7 日</p>
+</div></footer>
+
+<script>
+{
+const views=[...document.querySelectorAll(".view")],nl=[...document.querySelectorAll("#links a")],ids=views.map(v=>v.id);
+const frame=document.getElementById("statsFrame");
+const route=()=>{
+ const h=location.hash.slice(1),id=ids.includes(h)?h:"about";
+ views.forEach(v=>v.classList.toggle("on",v.id===id));
+ nl.forEach(a=>{const on=a.getAttribute("href")==="#"+id;if(on){a.setAttribute("aria-current","page");const bx=a.parentElement;bx.scrollTo({left:a.offsetLeft-bx.offsetLeft-12,behavior:"smooth"})}else a.removeAttribute("aria-current")});
+ if(id==="stats"&&!frame.getAttribute("src"))frame.setAttribute("src","stats.html");
+ window.scrollTo(0,0);
+};
+addEventListener("hashchange",route);route();
+
+const N=30,pad=i=>String(i).padStart(2,"0");
+const img=document.getElementById("slide"),cnt=document.getElementById("cnt"),th=document.getElementById("thumbs"),fb=[...document.querySelectorAll("#fl button")];
+th.innerHTML=Array.from({length:N},(_,i)=>`<button type="button" data-p="${i+1}" aria-label="第 ${i+1} 頁"><img src="slides/s${pad(i+1)}.jpg" alt="" loading="lazy" width="92" height="69"><span>${i+1}</span></button>`).join("");
+const tb=[...th.children];let cur=18;
+const go=p=>{cur=Math.max(1,Math.min(N,p));img.src=`slides/s${pad(cur)}.jpg`;img.alt=`簡報第 ${cur} 頁`;cnt.textContent=`第 ${cur} 頁，共 ${N} 頁`;
+ tb.forEach(b=>b.setAttribute("aria-current",+b.dataset.p===cur?"true":"false"));
+ const t=tb[cur-1];th.scrollTo({left:t.offsetLeft-th.offsetLeft-th.clientWidth/2+t.clientWidth/2,behavior:"smooth"});
+ [cur-1,cur+1].forEach(k=>{if(k>=1&&k<=N){const im=new Image();im.src=`slides/s${pad(k)}.jpg`}})};
+fb.forEach(b=>b.addEventListener("click",()=>{fb.forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));go(+b.dataset.p)}));
+th.addEventListener("click",e=>{const b=e.target.closest("button");if(b){fb.forEach(x=>x.setAttribute("aria-pressed","false"));go(+b.dataset.p)}});
+document.getElementById("prev").addEventListener("click",()=>go(cur-1));
+document.getElementById("next").addEventListener("click",()=>go(cur+1));
+addEventListener("keydown",e=>{if(!document.getElementById("findings").classList.contains("on")||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+fb[0].setAttribute("aria-pressed","true");fb.slice(1).forEach(x=>x.setAttribute("aria-pressed","false"));go(18);
+}
+</script>
+</body>
+</html>
